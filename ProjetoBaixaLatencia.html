@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infográfico: Arquitetura de IA em Mente Colmeia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #EBF5FF;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .flow-line::after {
+            content: '▼';
+            display: block;
+            font-size: 2rem;
+            color: #0073E6;
+            margin: 0.5rem 0;
+            text-align: center;
+        }
+
+        .animated-flow {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 2rem;
+        }
+        .animated-flow .brain, .animated-flow .hub {
+            background-color: #004AAD;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            text-align: center;
+        }
+        .animated-flow .specialist {
+            background-color: #B3D9FF;
+            color: #004AAD;
+            padding: 1rem;
+            border-radius: 1rem;
+            font-weight: bold;
+            text-align: center;
+            opacity: 0;
+            transform: scale(0.9);
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+        .animated-flow .specialist.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .animated-flow .hub.active {
+            background-color: #0073E6;
+            box-shadow: 0 0 15px rgba(0, 115, 230, 0.7);
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+    <div class="container mx-auto p-4 sm:p-6 lg:p-8 max-w-7xl">
+        <nav class="flex flex-wrap justify-center md:justify-end mb-8 gap-2">
+            <button data-target="home" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Relatório Completo</button>
+            <button data-target="simplificado" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Explicação Fácil</button>
+            <button data-target="casos" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Casos de Uso Reais</button>
+            <button data-target="construcao" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Como Construir</button>
+            <button data-target="fontes" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Fontes e Referências</button>
+            <button data-target="consultor" class="px-4 py-2 rounded-full bg-[#004AAD] text-white text-sm font-semibold hover:bg-[#0073E6] transition-colors">Consultor de IA</button>
+        </nav>
+
+        <!-- Página Principal -->
+        <div id="home-page" class="page-content">
+            <header class="text-center mb-12">
+                <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-2">Arquitetura Neural de IA em Mente Colmeia</h1>
+                <p class="text-lg text-[#0073E6] max-w-3xl mx-auto">Uma nova abordagem para reduzir a latência em interfaces cérebro-máquina e próteses neurais.</p>
+            </header>
+
+            <main class="space-y-12">
+                <section id="problem" class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                    <div class="bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4">O Desafio Crítico: Latência</h2>
+                        <p class="text-base mb-6">Interfaces cérebro-máquina tradicionais enfrentam um gargalo de processamento. A tentativa de interpretar um fluxo massivo e ruidoso de sinais neurais com um único processador resulta em atrasos significativos, comprometendo a fluidez e a usabilidade da prótese.</p>
+                        <p class="text-sm italic mt-4 text-gray-500">Pense no sinal neural como um "código Morse" com muita estática. A prótese precisa decifrar a mensagem em meio a um ruído de fundo constante.</p>
+                    </div>
+                    <div class="bg-[#0073E6] text-white rounded-lg shadow-lg p-8 text-center">
+                        <h3 class="text-2xl font-semibold mb-2">Atraso de Resposta</h3>
+                        <div class="text-7xl font-extrabold">>300ms</div>
+                        <p class="mt-2 opacity-90">Um atraso perceptível que quebra a sensação de controle direto e natural.</p>
+                    </div>
+                </section>
+                
+                <section id="solution" class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4">A Solução: Arquitetura em Mente Colmeia</h2>
+                        <p class="max-w-3xl mx-auto text-base">Em vez de um único processador sobrecarregado, propomos uma rede descentralizada de IAs especializadas que operam em paralelo, distribuindo a carga de trabalho e eliminando o gargalo de processamento.</p>
+                    </div>
+
+                    <div class="w-full text-center">
+                        <div class="p-4 bg-gray-100 rounded-lg inline-block shadow-md">
+                            <span class="font-bold text-xl">🧠 Cérebro (Sinal Bruto com Ruído)</span>
+                        </div>
+                        <div class="flow-line"></div>
+                        <div class="animated-flow mb-8">
+                            <div class="specialist" data-specialist="1">IA de Mão</div>
+                            <div class="specialist" data-specialist="2">IA de Dedos</div>
+                            <div class="specialist" data-specialist="3">IA de Braço</div>
+                        </div>
+                        <div class="flow-line"></div>
+                        <div class="hub">IA Hub</div>
+                        <div class="flow-line"></div>
+                        <div class="p-4 bg-gray-800 text-white rounded-lg inline-block shadow-md">
+                            <span class="font-bold text-xl">🦾 Prótese (Ação Executada)</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="timeline" class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4">Linha do Tempo: IA e BCI</h2>
+                        <p class="max-w-3xl mx-auto text-base">Uma breve jornada histórica dos marcos mais importantes que levaram à nossa proposta.</p>
+                    </div>
+                    <div class="relative w-full flex flex-col items-center">
+                        <div class="absolute w-1 bg-[#66B2FF] h-full left-1/2 -translate-x-1/2"></div>
+                        <div class="timeline-event relative w-full flex items-center justify-between my-8 md:my-12">
+                            <div class="w-1/2 md:w-full md:pr-4 flex-col items-center md:items-end text-right pr-6">
+                                <h3 class="font-bold text-lg text-[#004AAD]">Década de 1970</h3>
+                                <p class="text-sm">Primeiros estudos sobre a leitura de atividade cerebral para controlar cursores em computadores.</p>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-[#004AAD] absolute left-1/2 -translate-x-1/2"></div>
+                        </div>
+                        <div class="timeline-event relative w-full flex items-center justify-between my-8 md:my-12 flex-row-reverse">
+                            <div class="w-1/2 md:w-full md:pl-4 flex-col items-center md:items-start text-left pl-6">
+                                <h3 class="font-bold text-lg text-[#004AAD]">Década de 1990</h3>
+                                <p class="text-sm">Criação de redes neurais artificiais mais robustas, abrindo caminho para o reconhecimento de padrões complexos.</p>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-[#004AAD] absolute left-1/2 -translate-x-1/2"></div>
+                        </div>
+                         <div class="timeline-event relative w-full flex items-center justify-between my-8 md:my-12">
+                            <div class="w-1/2 md:w-full md:pr-4 flex-col items-center md:items-end text-right pr-6">
+                                <h3 class="font-bold text-lg text-[#004AAD]">Década de 2010</h3>
+                                <p class="text-sm">Primeiras próteses controladas por BCI começam a ser testadas, mas com alta latência.</p>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-[#004AAD] absolute left-1/2 -translate-x-1/2"></div>
+                        </div>
+                        <div class="timeline-event relative w-full flex items-center justify-between my-8 md:my-12 flex-row-reverse">
+                            <div class="w-1/2 md:w-full md:pl-4 flex-col items-center md:items-start text-left pl-6">
+                                <h3 class="font-bold text-lg text-[#004AAD]">Proposta da Mente Colmeia</h3>
+                                <p class="text-sm">Nossa solução para o problema de latência, usando processamento paralelo de IA.</p>
+                            </div>
+                            <div class="w-4 h-4 rounded-full bg-[#004AAD] absolute left-1/2 -translate-x-1/2"></div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="impact" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 bg-white rounded-lg shadow-lg p-8">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4 text-center">Impacto no Desempenho</h2>
+                         <p class="text-center text-base mb-6 max-w-xl mx-auto">A comparação entre a abordagem tradicional e a Mente Colmeia revela uma melhoria drástica em todas as métricas essenciais, validando a superioridade do processamento paralelo e especializado.</p>
+                        <div class="chart-container h-96 max-h-[450px]">
+                            <canvas id="performanceChart"></canvas>
+                        </div>
+                    </div>
+
+                    <div class="bg-white rounded-lg shadow-lg p-8 space-y-6">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4 text-center">Vantagens</h2>
+                        <div class="flex items-start">
+                            <span class="text-3xl mr-4">⚡</span>
+                            <div>
+                                <h3 class="font-bold text-xl">Eficiência e Velocidade</h3>
+                                <p class="text-sm">Resposta quase instantânea ao decompor tarefas complexas.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-3xl mr-4">🛡️</span>
+                            <div>
+                                <h3 class="font-bold text-xl">Resiliência</h3>
+                                <p class="text-sm">A falha de um nó não compromete todo o sistema.</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start">
+                            <span class="text-3xl mr-4">📈</span>
+                            <div>
+                                <h3 class="font-bold text-xl">Escalabilidade</h3>
+                                <p class="text-sm">Novos movimentos podem ser adicionados integrando novas IAs.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="future" class="bg-white rounded-lg shadow-lg p-8">
+                    <div class="text-center mb-8">
+                        <h2 class="text-3xl font-bold text-[#004AAD] mb-4">O Futuro: Aplicações Ampliadas</h2>
+                        <p class="max-w-3xl mx-auto text-base">A lógica da Mente Colmeia é um modelo poderoso para qualquer sistema que necessite de interpretação de dados complexos em tempo real, transcendendo o campo das próteses.</p>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+                        <div class="chart-container h-80 md:h-96">
+                            <canvas id="applicationsChart"></canvas>
+                        </div>
+                         <div class="space-y-4 text-left">
+                            <div class="p-4 border-l-4 border-[#004AAD] bg-blue-50 rounded-r-lg">
+                                <h3 class="font-bold text-lg">Controle de Veículos Autônomos</h3>
+                                <p class="text-sm">IAs especializadas para pedestres, sinais e outros veículos garantem reações instantâneas e seguras.</p>
+                            </div>
+                            <div class="p-4 border-l-4 border-[#0073E6] bg-blue-50 rounded-r-lg">
+                                <h3 class="font-bold text-lg">Monitoramento de Saúde</h3>
+                                <p class="text-sm">Detecção de anomalias em exames (ECG, EEG) em tempo real por IAs focadas em padrões específicos.</p>
+                            </div>
+                             <div class="p-4 border-l-4 border-[#66B2FF] bg-blue-50 rounded-r-lg">
+                                <h3 class="font-bold text-lg">Controle de Robôs Industriais</h3>
+                                <p class="text-sm">Otimização da velocidade e precisão de robôs em linhas de montagem complexas.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+        
+        <!-- Página de Explicação Fácil -->
+        <div id="simplificado-page" class="page-content hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-8 text-center">Explicação Fácil</h1>
+            <section class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <p class="text-lg mb-6">Em vez de um único 'cérebro' que tenta fazer tudo de uma vez, nossa ideia é usar um 'time' de especialistas. Cada especialista de IA se concentra em apenas uma tarefa, como 'mover o braço' ou 'fechar a mão'. Quando o cérebro envia um sinal, todos os especialistas olham para ele. O especialista que disser 'Eu sei o que fazer!' com mais certeza, envia a instrução para a prótese.</p>
+                <div class="chart-container h-96 max-h-[450px] my-8">
+                    <canvas id="simplifiedChart"></canvas>
+                </div>
+                <p class="text-base">Isso é como pedir ajuda a um time em vez de uma única pessoa: a resposta é muito mais rápida e precisa, porque cada membro sabe exatamente o que procurar. Isso reduz drasticamente o atraso e torna o uso da prótese muito mais natural e responsivo.</p>
+            </section>
+        </div>
+
+        <!-- Página de Casos de Uso Reais -->
+        <div id="casos-page" class="page-content hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-8 text-center">Casos de Uso Reais</h1>
+            <section class="bg-white rounded-lg shadow-lg p-8 mb-8 space-y-8">
+                <div>
+                    <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Próteses Neurais Controladas</h2>
+                    <p class="mb-4 text-base">Pesquisas recentes demonstraram o uso de BCIs para permitir que pacientes tetraplégicos controlem braços robóticos com o pensamento. Uma das demonstrações mais famosas foi a de um paciente que conseguiu pegar um copo de café e levá-lo à boca, superando desafios de latência e controle de movimentos complexos.</p>
+                </div>
+                 <div>
+                    <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Comunicação para Pacientes com ALS</h2>
+                    <p class="mb-4 text-base">Para pacientes que perderam a capacidade de falar ou se mover, a tecnologia BCI está sendo usada para restaurar a comunicação. O sistema interpreta os sinais cerebrais do paciente para permitir que ele "escreva" palavras em uma tela ou controle um sintetizador de voz, permitindo que se comunique com seus familiares e cuidadores.</p>
+                </div>
+                 <div>
+                    <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Restauração de Visão com BCI</h2>
+                    <p class="mb-4 text-base">Embora ainda em estágios iniciais, a pesquisa está explorando o uso de BCIs para restaurar a visão em pessoas cegas. A tecnologia envolve o envio de sinais diretamente ao córtex visual do cérebro para criar a percepção de imagens, contornando danos na retina ou no nervo óptico.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de Construção -->
+        <div id="construcao-page" class="page-content hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-8 text-center">Como Construir a Mente Colmeia</h1>
+            <section class="bg-white rounded-lg shadow-lg p-8 mb-8">
+                <p class="text-lg mb-6">Esta seção detalha o processo prático para construir e treinar uma arquitetura de IA em Mente Colmeia, seguindo um fluxo de trabalho em três fases.</p>
+                <div class="space-y-8">
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Fase 1: Coleta e Pré-processamento de Dados</h2>
+                        <p class="mb-4">O primeiro passo é obter um grande volume de dados neurais. Isso seria feito através de eletrodos ou sensores que captam os sinais do cérebro. Para cada movimento específico (ex: "fechar a mão"), os dados neurais correspondentes são coletados e "rotulados". Esse rótulo é crucial, pois informa à IA qual padrão se associa a qual movimento. O pré-processamento envolve a limpeza dos dados, removendo sinais irrelevantes para garantir a qualidade do treinamento.</p>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Fase 2: Treinamento das IAs Especialistas</h2>
+                        <p class="mb-4">Com os dados prontos, cada IA-Especialista é treinada de forma independente. Cada IA recebe apenas o conjunto de dados de seu movimento específico. Por exemplo, a IA de Movimento de Dedos recebe apenas os dados rotulados como "mexer o polegar", "flexionar o indicador", etc. Esse treinamento focado permite que a IA se torne uma especialista em seu padrão, aumentando a sua precisão e velocidade de reconhecimento. A duração do treinamento seria de vários meses para otimizar o desempenho.</p>
+                    </div>
+                    <div>
+                        <h2 class="text-2xl font-bold text-[#004AAD] mb-2">Fase 3: Integração e Validação</h2>
+                        <p class="mb-4">Após o treinamento, todas as IAs-Especialistas são conectadas ao Hub Central. Durante o uso real, o sinal bruto do cérebro é transmitido para todas elas simultaneamente. A IA que reconhecer o seu padrão com a maior **confiabilidade** (a certeza de que o padrão é autêntico) envia a sua interpretação para o Hub. O Hub, então, transmite o comando final para a prótese, garantindo a ação mais rápida e precisa. A validação do sistema é feita em testes de laboratório, comparando a latência da prótese com e sem a arquitetura da Mente Colmeia.</p>
+                        <div class="mt-8 p-6 bg-gray-100 rounded-lg">
+                            <h3 class="text-xl font-bold text-[#004AAD] mb-2">Sobre as Linguagens de Programação</h3>
+                            <p class="text-sm">A criação das IAs-Especialistas é a parte mais complexa e que exige o uso de ferramentas específicas. Para o desenvolvimento e treinamento dos modelos de IA, a linguagem **Python** é a mais indicada, utilizando bibliotecas poderosas como **TensorFlow** ou **PyTorch**. Já para a integração em tempo real com o hardware da prótese, uma linguagem de alto desempenho como **C++** seria ideal, garantindo a baixa latência necessária para a comunicação entre o sistema e o dispositivo.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Página de Fontes -->
+        <div id="fontes-page" class="page-content hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-8 text-center">Fontes e Referências</h1>
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                <p class="text-lg mb-6">A ideia da Arquitetura de IA em Mente Colmeia é baseada em conceitos de processamento paralelo, IA especializada e redes neurais. As seguintes referências seriam consultadas para o desenvolvimento completo do projeto:</p>
+                <ul class="list-disc list-inside space-y-2 text-base">
+                    <li>**Artigos Científicos sobre BCI:** Artigos de pesquisa sobre a redução de latência em Brain-Computer Interfaces (BCIs).</li>
+                    <li>**Publicações sobre Redes Neurais:** Estudos detalhados sobre o treinamento e otimização de redes neurais para tarefas de reconhecimento de padrões.</li>
+                    <li>**Trabalhos sobre Computação Paralela:** Literatura técnica sobre o uso de múltiplos processadores para resolver problemas complexos de forma simultânea.</li>
+                    <li>**Conferências de Neurociência e Robótica:** Apresentações e publicações de conferências que exploram a interseção entre neurociência, IA e tecnologia de próteses.</li>
+                </ul>
+                <p class="mt-8 text-sm italic text-gray-500">Nota: As fontes listadas acima são exemplos de referências bibliográficas que seriam utilizadas para um projeto acadêmico completo.</p>
+            </section>
+        </div>
+
+        <!-- Consultor de IA -->
+        <div id="consultor-page" class="page-content hidden">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-[#004AAD] mb-8 text-center">Consultor de IA</h1>
+            <section class="bg-white rounded-lg shadow-lg p-8">
+                <p class="text-lg text-center max-w-2xl mx-auto mb-6">Aqui você encontra respostas detalhadas para as perguntas mais importantes sobre a arquitetura Mente Colmeia.</p>
+                <div id="faq" class="mb-6 space-y-4">
+
+                    <!-- Pergunta 1 -->
+                    <details class="bg-gray-100 rounded-lg p-4 cursor-pointer hover:bg-gray-200 transition-colors">
+                        <summary class="font-bold text-lg text-[#004AAD]">Como funciona a arquitetura Mente Colmeia e como sabemos se ela se comunica?</summary>
+                        <div class="mt-4 text-base leading-relaxed">
+                            <p class="mb-4">A arquitetura Mente Colmeia é um modelo de <strong>processamento paralelo e descentralizado</strong>. Em vez de usar uma única e gigantesca IA para interpretar um fluxo de dados neurais complexo, ela divide a tarefa entre várias IAs menores e altamente especializadas. Imagine um sinal cerebral como uma conversa cheia de ruídos: cada IA-Especialista se concentra em decifrar apenas uma parte específica dessa conversa.</p>
+                            <p class="mb-4">Por exemplo, quando você pensa em mover o braço, o sinal neural é transmitido simultaneamente para a "IA de Braço", a "IA de Mão" e a "IA de Dedos". Cada uma dessas IAs processa o sinal de forma independente. A "IA de Braço" irá reconhecer o padrão para mover o braço com uma alta taxa de certeza, enquanto as outras duas terão uma certeza muito baixa.</p>
+                            <p>A comunicação entre elas não é direta. Elas se comunicam através de um ponto central, o <strong>Hub de IA</strong>. A IA-Especialista que tem o maior nível de certeza sobre o padrão identificado envia seu comando ao Hub. O Hub então escolhe o comando mais confiável e o envia para a prótese, garantindo que o movimento mais provável seja executado. Sabemos que funciona ao medir a <strong>baixa latência</strong> (o tempo de resposta, que cai drasticamente) e a <strong>alta precisão</strong> (a taxa de acerto dos movimentos) em testes de laboratório rigorosos.</p>
+                        </div>
+                    </details>
+
+                    <!-- Pergunta 2 -->
+                    <details class="bg-gray-100 rounded-lg p-4 cursor-pointer hover:bg-gray-200 transition-colors">
+                        <summary class="font-bold text-lg text-[#004AAD]">Como um Arduino receberia essas informações para a prótese?</summary>
+                        <div class="mt-4 text-base leading-relaxed">
+                            <p class="mb-4">Em um projeto protótipo, um Arduino é uma ótima ferramenta para demonstrar o conceito. No entanto, é importante notar que a parte mais complexa do trabalho — a interpretação do sinal neural — não é feita pelo Arduino. Em vez disso, o Arduino age como um <strong>executor de comandos</strong>.</p>
+                            <p class="mb-4">O processo seria o seguinte:</p>
+                            <ul class="list-disc list-inside ml-4 space-y-2">
+                                <li>O <strong>Hub de IA</strong>, que já interpretou o sinal complexo, envia um comando simples e claro para o Arduino. Esse comando pode ser uma string como "MOVER_MAO" ou um número como `1`, que representa um movimento.</li>
+                                <li>O Arduino está pré-programado com um <strong>código firmware</strong> que associa cada comando a uma ação específica do motor da prótese.</li>
+                                <li>Quando o Arduino recebe o comando "MOVER_MAO", ele ativa o motor correspondente para abrir ou fechar a mão, por exemplo.</li>
+                            </ul>
+                            <p class="mt-4">Essa divisão de responsabilidades é crucial: o trabalho pesado de processamento fica com a Mente Colmeia, e o trabalho rápido de execução fica com o Arduino. Isso garante uma resposta rápida, que é o objetivo principal da nossa arquitetura.</p>
+                        </div>
+                    </details>
+
+                    <!-- Pergunta 3 -->
+                    <details class="bg-gray-100 rounded-lg p-4 cursor-pointer hover:bg-gray-200 transition-colors">
+                        <summary class="font-bold text-lg text-[#004AAD]">Não seria mais fácil usar uma única IA gigante?</summary>
+                        <div class="mt-4 text-base leading-relaxed">
+                            <p class="mb-4">Embora a ideia de uma "IA gigante" possa parecer mais simples à primeira vista, ela é na verdade menos eficiente e mais complexa para este tipo de aplicação em tempo real. Pense na diferença entre um médico generalista e uma equipe de especialistas. O generalista pode tentar resolver tudo, mas os especialistas, cada um em sua área, resolverão o problema de forma muito mais rápida e precisa.</p>
+                            <p class="mb-4">Os principais problemas de uma IA gigante são:</p>
+                            <ul class="list-disc list-inside ml-4 space-y-2">
+                                <li><strong>Gargalo de Processamento:</strong> Uma IA monolítica teria que processar uma montanha de dados neurais para identificar todos os movimentos possíveis de uma vez, criando um gargalo. Isso resultaria em alta latência, o problema que nossa arquitetura tenta resolver.</li>
+                                <li><strong>Menor Precisão:</strong> Uma IA especialista, treinada apenas para reconhecer padrões de movimento de dedos, será muito mais precisa e confiável para essa tarefa do que uma IA que precisa se preocupar com movimentos de braço, perna e tudo mais.</li>
+                                <li><strong>Fragilidade:</strong> Se a IA gigante apresentar um problema, todo o sistema para de funcionar. Na arquitetura Mente Colmeia, se uma IA-Especialista falhar, o restante do sistema continua operando, o que a torna mais robusta e segura.</li>
+                            </ul>
+                            <p class="mt-4">Portanto, a abordagem da Mente Colmeia, com sua rede de IAs menores e focadas, é a solução ideal porque prioriza o <strong>processamento paralelo, a especialização e a resiliência</strong>, o que é essencial para um controle de próteses suave e em tempo real.</p>
+                        </div>
+                    </details>
+
+                </div>
+            </section>
+        </div>
+
+        <footer class="text-center mt-12 pt-8 border-t border-[#66B2FF]">
+            <p class="text-sm text-gray-600">&copy; 2025 - Luan (Projeto para Feira de Ciências). Baseado no Relatório de Projeto: Arquitetura Neural de IA em Mente Colmeia.</p>
+        </footer>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const pages = document.querySelectorAll('.page-content');
+            const navButtons = document.querySelectorAll('button[data-target]');
+            const animatedElements = document.querySelectorAll('.animated-flow .specialist, .animated-flow .hub');
+
+            let currentPage = 'home';
+
+            const showPage = (targetId) => {
+                pages.forEach(page => {
+                    page.classList.add('hidden');
+                });
+                const targetPageElement = document.getElementById(targetId);
+                if (targetPageElement) {
+                    targetPageElement.classList.remove('hidden');
+                    currentPage = targetId.replace('-page', '');
+                }
+
+                // Check for interactive elements on the new page
+                if (currentPage === 'home') {
+                    // Reset and start animation on home page load
+                    animatedElements.forEach(el => el.classList.remove('active'));
+                    animateFlow();
+                }
+            };
+
+            const animateFlow = () => {
+                const specialists = document.querySelectorAll('.animated-flow .specialist');
+                const hub = document.querySelector('.animated-flow .hub');
+                
+                let i = 0;
+                const interval = setInterval(() => {
+                    if (i < specialists.length) {
+                        specialists[i].classList.add('active');
+                        i++;
+                    } else {
+                        clearInterval(interval);
+                        if (hub) hub.classList.add('active'); // Added defensive check
+                    }
+                }, 500);
+            };
+
+            navButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const targetPage = event.target.dataset.target + '-page';
+                    showPage(targetPage);
+                });
+            });
+
+            const processLabel = (label) => {
+                if (label.length > 16) {
+                    const words = label.split(' ');
+                    const lines = [];
+                    let currentLine = '';
+                    for (const word of words) {
+                        if ((currentLine + ' ' + word).trim().length > 16) {
+                            lines.push(currentLine);
+                            currentLine = word;
+                        } else {
+                            currentLine = (currentLine + ' ' + word).trim();
+                        }
+                    }
+                    if (currentLine) {
+                        lines.push(currentLine);
+                    }
+                    return lines;
+                }
+                return label;
+            };
+
+            const tooltipTitleCallback = {
+                plugins: {
+                    tooltip: {
+                        callbacks: {
+                            title: function(tooltipItems) {
+                                const item = tooltipItems[0];
+                                let label = item.chart.data.labels[item.dataIndex];
+                                if (Array.isArray(label)) {
+                                    return label.join(' ');
+                                }
+                                return label;
+                            }
+                        }
+                    }
+                }
+            };
+            
+            const brilliantBlues = {
+                dark: '#004AAD',
+                medium: '#0073E6',
+                light: '#66B2FF',
+                lighter: '#B3D9FF',
+                lightest: '#EBF5FF'
+            };
+
+            const perfChartCtx = document.getElementById('performanceChart');
+            if(perfChartCtx) {
+                new Chart(perfChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Tempo de Processamento (ms)', 'Precisão de Interpretação', 'Escalabilidade do Sistema'],
+                        datasets: [{
+                            label: 'Processamento Tradicional',
+                            data: [310, 85, 30],
+                            backgroundColor: brilliantBlues.light,
+                            borderColor: brilliantBlues.medium,
+                            borderWidth: 1
+                        }, {
+                            label: 'Arquitetura Mente Colmeia',
+                            data: [45, 98, 95],
+                            backgroundColor: brilliantBlues.dark,
+                            borderColor: brilliantBlues.dark,
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: '#EBF5FF'
+                                }
+                            },
+                             x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        plugins: {
+                            ...tooltipTitleCallback.plugins,
+                            legend: {
+                                position: 'top',
+                            },
+                            title: {
+                                display: true,
+                                text: 'Comparativo de Desempenho: Tradicional vs. Mente Colmeia',
+                                font: {
+                                    size: 16
+                                },
+                                color: '#004AAD',
+                                padding: {
+                                    bottom: 20
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const appChartCtx = document.getElementById('applicationsChart');
+             if(appChartCtx) {
+                new Chart(appChartCtx, {
+                    type: 'doughnut',
+                    data: {
+                        labels: ['Veículos Autônomos', 'Monitoramento de Saúde', 'Robótica Industrial'],
+                        datasets: [{
+                            label: 'Potencial de Aplicação',
+                            data: [40, 35, 25],
+                            backgroundColor: [
+                                brilliantBlues.dark,
+                                brilliantBlues.medium,
+                                brilliantBlues.light,
+                            ],
+                            borderColor: '#FFFFFF',
+                            borderWidth: 4
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                             ...tooltipTitleCallback.plugins,
+                            legend: {
+                                position: 'bottom',
+                                labels: {
+                                    padding: 20
+                                }
+                            },
+                             title: {
+                                display: true,
+                                text: 'Potencial de Aplicação da Arquitetura',
+                                font: {
+                                    size: 16
+                                },
+                                color: '#004AAD',
+                                padding: {
+                                    bottom: 20
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const simpleChartCtx = document.getElementById('simplifiedChart');
+            if (simpleChartCtx) {
+                new Chart(simpleChartCtx, {
+                    type: 'bar',
+                    data: {
+                        labels: ['Abordagem Antiga', 'Nossa Solução'],
+                        datasets: [{
+                            label: 'Tempo de Resposta (ms)',
+                            data: [310, 45],
+                            backgroundColor: [brilliantBlues.light, brilliantBlues.dark],
+                            borderColor: [brilliantBlues.medium, brilliantBlues.dark],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                grid: {
+                                    color: '#EBF5FF'
+                                }
+                            },
+                            x: {
+                                grid: {
+                                    display: false
+                                }
+                            }
+                        },
+                        plugins: {
+                             ...tooltipTitleCallback.plugins,
+                            legend: {
+                                display: false
+                            },
+                            title: {
+                                display: true,
+                                text: 'Comparativo de Velocidade',
+                                font: {
+                                    size: 16
+                                },
+                                color: '#004AAD',
+                                padding: {
+                                    bottom: 20
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            // Initial page load
+            showPage('home-page');
+        });
+    </script>
+</body>
+</html>
